@@ -25,7 +25,10 @@ def live_price():
     coin_ids = ",".join(coins)
     url = f"https://api.coingecko.com/api/v3/simple/price?ids={coin_ids}&vs_currencies=usd"
 
-    print("LIVE CRYPTO ASSESTS")
+    print("\n" + "═" * 30)
+    print("     LIVE CRYPTO PRICES")
+    print("  updates every 15s · Ctrl+C to stop")
+    print("═" * 30)
 
     try:
         while True:
@@ -45,14 +48,25 @@ def main():
         print(f"1. Check our amazing category of our finest crypto coins")
         print(f"2. Check the price of any coin!")
         print(f"3. Check all of our coins LIVE simultaneously")
-        coin = input("Enter your coin: ")
-        choice = int(input("Select one of the Options: "))
+        print(f"4. Quit")
+        coin = input("Enter your coin: ").strip().lower()
+        choice = input("Select one of the Options: ")
         if choice == 1:
             print(check_category(coin))
         elif choice == 2:
             print(retrive_btc_price(coin))
         elif choice == 3:
-            print(live_price())
+            live_price()
+        elif choice == 4:
+            break
+        else:
+            print("Invalid Option please pick options 1-4")
+        #Dont mind the cool loading screen ;)
+        print("Returning Back to Homescreen...")
+        time.sleep(1)
+        for filled in range(1, 16):
+            print(f"\r{'█' * filled:<15}", end="", flush=True)
+            time.sleep(0.1)    
 
 main()
 
