@@ -21,9 +21,14 @@ def retrive_btc_price(coin):
     price = data[coin]["usd"]
     return f"The current price of {coin} : {price}"
 
+def show_coins():
+    print("\nSupported coins:")
+    for coin in coins:
+        print(f"  • {coin.capitalize()}")
+
 def live_price():
     coin_ids = ",".join(coins)
-    url = f"https://api.coingecko.com/api/v3/simple/price?ids={coin_ids}&vs_currencies=usd"
+    url = f"https://api.coingecko.com/api/v3/simple/price?ids={coin_ids}&vs_currencies=usd&include_24hr_change=true"
 
     print("\n" + "═" * 30)
     print("     LIVE CRYPTO PRICES")
@@ -35,7 +40,10 @@ def live_price():
             data = requests.get(url).json()
             for coin in coins:
                 price = data[coin]["usd"]
-                print(f"  {coin.capitalize():<10} ${price:>12,.2f}\033[K")
+                change = data[coin]["usd_24h_change"]
+                color = "\033[92m" if change >= 0 else "\033[91m"
+                reset = "\033[0m"
+                print(f"  {coin.capitalize():<10} ${price:>12,.2f}   {color}{change:>+6.2f}%{reset}\033[K")
             time.sleep(15)
             print(f"\033[{len(coins)}A", end="")  
     except KeyboardInterrupt:
@@ -51,13 +59,13 @@ def main():
         print(f"4. Quit")
         coin = input("Enter your coin: ").strip().lower()
         choice = input("Select one of the Options: ")
-        if choice == 1:
-            print(check_category(coin))
-        elif choice == 2:
+        if choice == "1":
+            show_coins()
+        elif choice == "2":
             print(retrive_btc_price(coin))
-        elif choice == 3:
+        elif choice == "3":
             live_price()
-        elif choice == 4:
+        elif choice == "4":
             break
         else:
             print("Invalid Option please pick options 1-4")
@@ -69,6 +77,3 @@ def main():
             time.sleep(0.1)    
 
 main()
-
-                                    
-
