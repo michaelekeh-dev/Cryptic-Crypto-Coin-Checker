@@ -1,4 +1,4 @@
-## CRYPTIC CRYPTO COIN CHECKER (CCC)
+## CRYPTO COIN CHECKER
 
 This is a crypto currency checker I built in python. It pulls live prices from the CoinGecko API and includes a real-time dashboard that updates multiple coins IN PLACE, without constant printing/scrolling.
 
