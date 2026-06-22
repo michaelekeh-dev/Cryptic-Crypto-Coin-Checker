@@ -1,0 +1,3 @@
+All your require for this project(so far) are the following package(s):
+
+Requests

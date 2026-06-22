@@ -1,0 +1,60 @@
+import requests
+import time
+
+coins = ["bitcoin", "ethereum", "solana", "litecoin", "dogecoin", "tether", "usd-coin", "ripple"]
+
+def check_category(coin):
+    if coin in coins:
+        return f"{coin} is in our category!"
+    else:
+        return f"{coin} is not in our category!"
+    
+
+def retrive_btc_price(coin):
+    if coin in coins:
+        pass
+    else:
+        return f"The coin u have selected is not in our category"
+    req = requests.get(f"https://api.coingecko.com/api/v3/simple/price?ids={coin}&vs_currencies=usd")
+    data = req.json()
+
+    price = data[coin]["usd"]
+    return f"The current price of {coin} : {price}"
+
+def live_price():
+    coin_ids = ",".join(coins)
+    url = f"https://api.coingecko.com/api/v3/simple/price?ids={coin_ids}&vs_currencies=usd"
+
+    print("LIVE CRYPTO ASSESTS")
+
+    try:
+        while True:
+            data = requests.get(url).json()
+            for coin in coins:
+                price = data[coin]["usd"]
+                print(f"  {coin.capitalize():<10} ${price:>12,.2f}\033[K")
+            time.sleep(15)
+            print(f"\033[{len(coins)}A", end="")  
+    except KeyboardInterrupt:
+        print("\nOperation Stopped...")
+        time.sleep(1)
+    
+def main():
+    while True:
+        print(f"\n\n🪙🪙   WELCOME TO THE CRYPTIC COIN CHECKER!  🪙🪙\n\n-------------------------------------")
+        print(f"1. Check our amazing category of our finest crypto coins")
+        print(f"2. Check the price of any coin!")
+        print(f"3. Check all of our coins LIVE simultaneously")
+        coin = input("Enter your coin: ")
+        choice = int(input("Select one of the Options: "))
+        if choice == 1:
+            print(check_category(coin))
+        elif choice == 2:
+            print(retrive_btc_price(coin))
+        elif choice == 3:
+            print(live_price())
+
+main()
+
+                                    
+
