@@ -11,6 +11,8 @@ Built it as a learning project to get more familuar with API requests and visual
 - Graceful handling of API rate limits and bad input 
 - Quit cleanly with Ctrl+C
 
+![Crypto price checker dashboard](images/prcecheckerimg.png)
+
 ## Supported coins
 
 Bitcoin, Ethereum, Solana, Litecoin, Dogecoin, Tether, USD Coin, Ripple
