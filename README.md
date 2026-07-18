@@ -29,8 +29,21 @@ across functions. Instead of reaching for a class, I moved it to a single
 constant at the top of the file. If the project grew (per-user watchlists, caching prices between calls), that's
 when I'd refactor into a class to hold that state.
 
+## Stuff I learned
+
+**APIs rate limit you.** CoinGecko caps requests on the free tier which is why the dashboard refreshes every 15 seconds rather than constantly, so its not really so useful for taking live trades unless u get a paid one.
+
+
+**ANSI escape codes.** Moving the cursor and colouring text is just printing specific character sequences. `\033[92m` turns text green, `\033[0m` resets it. You have to clear the line as you go, or leftover characters from a longer previous value stick around.
+
+**Ctrl+C is an exception you can catch.** `KeyboardInterrupt` lets you exit a loop with a proper message instead of dumping a traceback.
+
 ## How to run
 
 pip install requests
 
 python main.py
+
+---
+
+Built by [Me](https://github.com/michaelekeh-dev)
